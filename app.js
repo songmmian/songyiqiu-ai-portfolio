@@ -2,8 +2,6 @@ document.querySelectorAll('[data-open]').forEach(button => {
   button.addEventListener('click', () => document.getElementById(button.dataset.open).showModal());
 });
 
-document.getElementById('print-resume').addEventListener('click', () => window.print());
-
 const $ = selector => document.querySelector(selector);
 const sections = [...document.querySelectorAll('.spread')];
 const navigation = [...document.querySelectorAll('nav a')];
