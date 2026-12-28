@@ -77,7 +77,7 @@ h2{font-size:clamp(52px,5.8vw,94px);letter-spacing:.03em}
 .metrics time{flex-basis:100%;font-size:11px;margin-top:6px}
 .studio-demo,.notebook{justify-self:center;position:relative}
 .room-frame{display:flex;align-items:center;gap:14px}
-#room{position:relative;background:url(assets/room.png) center/100% 100%;aspect-ratio:340/459;width:clamp(290px,min(31vw,52svh),490px);border-radius:5.9% / 4.35%;box-shadow:0 22px 45px -22px #693d1c66}
+#room{position:relative;background:url(assets/room.jpg) center/100% 100%;aspect-ratio:340/459;width:clamp(290px,min(31vw,52svh),490px);border-radius:5.9% / 4.35%;box-shadow:0 22px 45px -22px #693d1c66}
 .piece{position:absolute;touch-action:none;cursor:grab;user-select:none;filter:drop-shadow(0 5px 4px #32190433);line-height:0}
 .piece img{width:100%;pointer-events:none}
 .piece:hover,.piece:focus-visible,.piece.dragging{filter:drop-shadow(0 0 2px white) drop-shadow(0 7px 6px #4424004d)}

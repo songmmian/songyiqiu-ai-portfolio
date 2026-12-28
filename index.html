@@ -6,8 +6,10 @@
   <meta name="robots" content="noindex">
   <meta name="description" content="我是宋旖秋，AI 应用产品经理。来我的客厅试摆家具，或在窗外认一棵树。">
   <title>宋旖秋 · AI 应用产品作品集</title>
-  <link rel="stylesheet" href="style.css?v=20261223-1">
-  <script src="app.js?v=20261223-1" defer></script>
+  <link rel="preload" as="image" href="assets/window-sm.jpg" media="(max-width: 820px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/window.jpg" media="(min-width: 821px)" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=20261223-2">
+  <script src="app.js?v=20261223-2" defer></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -49,7 +51,10 @@
           <p class="print-only">广东工业大学 · 信息工程本科　｜　188-2363-0520（微信同号）</p>
         </div>
         <div class="window">
-          <img src="assets/window.png" alt="广州的木棉花开在窗外，窗前有一把绿色的扶手椅和一本摊开的植物手记" fetchpriority="high" width="1254" height="1254">
+          <picture style="display:contents">
+            <source media="(max-width: 820px)" srcset="assets/window-sm.jpg" type="image/jpeg">
+            <img src="assets/window.jpg" alt="广州的木棉花开在窗外，窗前有一把绿色的扶手椅和一本摊开的植物手记" fetchpriority="high" decoding="async" width="1000" height="1000">
+          </picture>
           <a class="hotspot outside" href="#shiye" aria-label="去识野认棵树"><i></i><span><svg><use href="#leaf"/></svg>识野</span></a>
           <a class="hotspot inside" href="#baibai" aria-label="去摆摆试摆家具"><i></i><span><svg><use href="#chair"/></svg>摆摆</span></a>
         </div>
@@ -91,12 +96,15 @@
             <button class="round" id="prev" aria-label="上一棵树"><svg class="back"><use href="#arrow"/></svg></button>
             <div class="stack">
               <button id="finder" aria-label="拍照识别这棵树">
-                <img src="assets/walk.png" alt="" draggable="false">
+                <picture style="display:contents">
+                  <source media="(max-width: 820px)" srcset="assets/walk-sm.jpg" type="image/jpeg">
+                  <img src="assets/walk.jpg" alt="" draggable="false" loading="lazy" decoding="async" width="1500" height="625">
+                </picture>
                 <span class="focus-frame" aria-hidden="true"><i></i></span>
                 <span id="scene-hint"></span>
               </button>
               <button class="card" id="tree" aria-pressed="false" hidden>
-                <span class="face"><img id="plate" alt="" draggable="false" src="assets/bombax_ceiba.webp"><span class="tree-title"><strong id="common"></strong><em id="latin"></em></span><span class="flip"><svg><use href="#reset-icon"/></svg>点我翻面</span></span>
+                <span class="face"><img id="plate" alt="" draggable="false" loading="lazy" decoding="async"><span class="tree-title"><strong id="common"></strong><em id="latin"></em></span><span class="flip"><svg><use href="#reset-icon"/></svg>点我翻面</span></span>
                 <span class="face reverse" aria-hidden="true"><svg class="bloom"><use href="#flower"/></svg><strong id="observation"></strong><span id="clue"></span><span class="flip"><svg><use href="#reset-icon"/></svg>再看一眼</span></span>
               </button>
             </div>
@@ -140,7 +148,7 @@
     </section>
     <section class="spread contact" id="contact" aria-labelledby="contact-title">
       <div class="postcard">
-        <div class="stamp"><img src="assets/portrait.jpg" width="202" height="318" alt="宋旖秋"></div>
+        <div class="stamp"><img src="assets/portrait.jpg" width="202" height="318" alt="宋旖秋" loading="lazy" decoding="async"></div>
         <p class="eyebrow"><svg class="bloom"><use href="#flower"/></svg>来自广州</p>
         <h2 id="contact-title">聊聊 AI 产品吧。</h2>
         <p class="lead">我是宋旖秋，正在寻找 AI 应用产品经理的机会。</p>
@@ -153,14 +161,14 @@
   <div class="progress" aria-hidden="true"><b>01</b><i></i>05</div>
   <dialog id="render" aria-labelledby="render-title">
     <div class="dialog-title"><h2 id="render-title">摆摆 · 搭配效果图</h2><form method="dialog"><button class="close" aria-label="关闭效果图">×</button></form></div>
-    <img src="assets/baibai-render.png" width="365" height="459" alt="米色沙发、橄榄绿单椅与木质茶几的搭配效果">
+    <img src="assets/baibai-render.jpg" width="365" height="459" alt="米色沙发、橄榄绿单椅与木质茶几的搭配效果" loading="lazy" decoding="async">
     <p>这是摆摆生成的固定示例。想看自己的方案，可以去<a href="https://baibaihome.com/" target="_blank" rel="noopener noreferrer">摆摆官网</a>试试。</p>
   </dialog>
   <dialog id="shiye-entry" aria-labelledby="shiye-entry-title">
     <div class="dialog-title"><h2 id="shiye-entry-title">体验识野</h2><form method="dialog"><button class="close" aria-label="关闭体验说明">×</button></form></div>
     <p>在微信搜索小程序 <strong>「识野自然手记」</strong>，拍下你遇到的第一棵树。</p>
     <figure class="mini-program-preview">
-      <img src="assets/shiye-wechat-entry.jpg" width="608" height="241" alt="识野自然手记小程序 logo 与名称全称示意图">
+      <img src="assets/shiye-wechat-entry.jpg" width="608" height="241" alt="识野自然手记小程序 logo 与名称全称示意图" loading="lazy" decoding="async">
       <figcaption>搜索时请认准上方名称全称与图标</figcaption>
     </figure>
   </dialog>

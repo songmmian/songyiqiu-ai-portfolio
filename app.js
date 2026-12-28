@@ -1,5 +1,8 @@
 document.querySelectorAll('[data-open]').forEach(button => {
-  button.addEventListener('click', () => document.getElementById(button.dataset.open).showModal());
+  button.addEventListener('click', () => {
+    if (button.dataset.open === 'journal') renderJournalEntries();
+    document.getElementById(button.dataset.open).showModal();
+  });
 });
 
 const $ = selector => document.querySelector(selector);
@@ -92,6 +95,8 @@ const resetPieces = furniture.map(([file,name,x,y,width],i) => {
   piece.setAttribute('aria-label',name+'，可拖动或用方向键移动');
   piece.style.width = width+'%';
   const image = new Image();
+  image.loading = 'lazy';
+  image.decoding = 'async';
   image.src = 'assets/'+file+'.png';
   image.alt = '';
   image.draggable = false;
@@ -198,18 +203,17 @@ function persistJournal() {
   try { localStorage.setItem('shiye-journal',JSON.stringify([...saved])); } catch {}
   updateCollection();
 }
-function updateCollection() {
-  $('#count').textContent = saved.size+' / '+trees.length;
-  $('#open-book').setAttribute('aria-label','打开自然手记，已收集 '+saved.size+' 张树卡');
-  $('#book-note').textContent = saved.size === trees.length ? '三棵树都遇见了。点开树卡，重温这次散步。' :
-    saved.size ? '点开已收集的树卡，或去下一站寻找新树。' : '散步时拍一棵树，认出它，再把树卡收进来。';
+function renderJournalEntries() {
   const entries = $('#entries');
   entries.replaceChildren();
+  const walkThumb = matchMedia('(max-width: 820px)').matches ? 'walk-sm.jpg' : 'walk.jpg';
   trees.forEach(([id,name],i) => {
     const entry = document.createElement('button');
     const has = saved.has(id);
     const picture = new Image();
-    picture.src = 'assets/'+(has ? id+'.webp' : 'walk.png');
+    picture.loading = 'lazy';
+    picture.decoding = 'async';
+    picture.src = 'assets/'+(has ? id+'.webp' : walkThumb);
     picture.alt = '';
     if (!has) picture.style.objectPosition = i*50+'% center';
     entry.append(picture,has ? name : '去'+locations[i][0]);
@@ -237,6 +241,18 @@ function updateCollection() {
     entries.append(page);
   });
 }
+function updateCollection() {
+  $('#count').textContent = saved.size+' / '+trees.length;
+  $('#open-book').setAttribute('aria-label','打开自然手记，已收集 '+saved.size+' 张树卡');
+  $('#book-note').textContent = saved.size === trees.length ? '三棵树都遇见了。点开树卡，重温这次散步。' :
+    saved.size ? '点开已收集的树卡，或去下一站寻找新树。' : '散步时拍一棵树，认出它，再把树卡收进来。';
+  if (book.open) renderJournalEntries();
+}
+function loadPlate(id) {
+  const plate = $('#plate');
+  const nextSrc = 'assets/'+id+'.webp';
+  if (plate.getAttribute('src') !== nextSrc) plate.src = nextSrc;
+}
 function encounter(index) {
   clearTimeout(scanTimer);
   treeIndex = (index + trees.length) % trees.length;
@@ -252,7 +268,7 @@ function encounter(index) {
   $('#scene-hint').textContent = hint;
   $('#finder img').style.transform = 'translateX(-'+treeIndex*100/3+'%)';
   finder.setAttribute('aria-label', place+'，'+hint+' 点击拍照识别');
-  $('#plate').src = 'assets/'+id+'.webp';
+  $('#plate').dataset.src = 'assets/'+id+'.webp';
   $('#common').textContent = name;
   $('#latin').textContent = latin;
   $('#observation').textContent = title;
@@ -264,6 +280,7 @@ function encounter(index) {
 }
 function identify() {
   if (notebook.dataset.phase !== 'walk') return;
+  loadPlate(trees[treeIndex][0]);
   notebook.dataset.phase = 'scan';
   finder.setAttribute('aria-busy','true');
   action.setAttribute('aria-disabled','true');
@@ -274,6 +291,7 @@ function identify() {
 }
 function reveal(fromBook) {
   const [id,name] = trees[treeIndex];
+  loadPlate(id);
   const has = saved.has(id);
   const refocus = document.activeElement === finder;
   notebook.dataset.phase = has ? 'saved' : 'card';
@@ -313,7 +331,7 @@ action.addEventListener('click',() => {
   switch (notebook.dataset.phase) {
     case 'walk': identify(); break;
     case 'card': keepCard(); break;
-    case 'complete': book.showModal(); break;
+    case 'complete': renderJournalEntries(); book.showModal(); break;
     case 'saved': {
         let next = treeIndex+1;
         if (saved.size < trees.length) {
